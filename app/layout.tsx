@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     title: "CNN Urban Villa",
     description:
       "Experience premium estate living with modern infrastructure, secure environments, and a future-ready resident platform.",
-    url: "https://cnn-urban-villa.vercel.com",
+    url: "https://cnn-urban-villa.vercel.app",
     siteName: "CNN Urban Villa",
     images: [
       {
-        url: "https://cnn-urban-villa.vercel.com/hero-banner.png",
+        url: "https://cnn-urban-villa.vercel.app/hero-banner.png",
         width: 1200,
         height: 630,
         alt: "CNN Urban Villa estate overview",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title: "CNN Urban Villa",
     description:
       "Discover a smarter way to own property with CNN Urban Villa — secure, modern, and investment-ready estates.",
-    images: ["https://cnn-urban-villa.vercel.com/hero-banner.png"],
+    images: ["https://cnn-urban-villa.vercel.app/hero-banner.png"],
     creator: "@CNNDevelopers",
   },
 };
