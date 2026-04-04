@@ -56,14 +56,14 @@ const CnnOverview = () => {
     {
       src: "/model-5.png",
       alt: "Estate landscape",
-      className: "bottom-[5%] left-[3%] w-[38%] md:w-[28%] aspect-4/3 z-20",
+      className: "bottom-[20%] left-[3%] w-[38%] md:w-[28%] aspect-4/3 z-20",
       y: y2,
       delay: 0.55,
     },
     {
       src: "/model-6.png",
       alt: "Estate detail",
-      className: "bottom-[12%] left-[48%] w-[22%] md:w-[16%] aspect-3/4 z-50",
+      className: "bottom-[12%] hidden md:block left-[48%] w-[22%] md:w-[16%] aspect-3/4 z-50",
       y: y3,
       delay: 0.65,
       bordered: true,
@@ -73,7 +73,7 @@ const CnnOverview = () => {
   return (
     <section
       ref={ref}
-      className="relative py-32 lg:pt-48 overflow-hidden bg-[#141414]"
+      className="relative pb-24 py-32 lg:pt-48 overflow-hidden bg-[#141414]"
     >
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#ff790a] to-transparent opacity-30" />
 
@@ -103,9 +103,13 @@ const CnnOverview = () => {
       </div>
 
       <div className="relative w-full h-150 md:h-175 lg:h-200">
-        {images.map((img, i) => (
-          <ImageBlock key={i} {...img} />
-        ))}
+       {images.map((img, i) => (
+  <ImageBlock
+    key={i}
+    {...img}
+    className={`${img.className}`}
+  />
+))}
 
         <div className="absolute top-[20%] right-[42%] w-16 h-0.75 bg-[#ff790a]/25" />
         <div className="absolute bottom-[30%] left-[52%] w-px h-16 bg-[#ff790a]/25" />
@@ -117,7 +121,7 @@ const CnnOverview = () => {
           initial="hidden"
           whileInView="visible"
           variants={fadeIn}
-          className="flex flex-col md:flex-row justify-between items-end gap-8 pt-12 border-t border-white/10"
+          className="flex flex-col md:flex-row justify-between items-end gap-8 md:pt-12 border-t border-white/10"
         >
           <p className="font-mono text-xs uppercase tracking-widest text-[#555]">
             CNN Urban Villa — Awka, Anambra State
