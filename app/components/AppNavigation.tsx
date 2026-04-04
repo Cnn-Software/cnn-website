@@ -4,25 +4,10 @@ import CustomPillButton from "./ui/CustomPillButton";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { routes } from "../constants";
+import MobileHamMenu from "./MobileHamMenu";
 
-const navLinks = [
-  {
-    name: "The Estate",
-    path: "/#estate",
-  },
-  {
-    name: "About",
-    path: "/about",
-  },
-  {
-    name: "Location",
-    path: "/#location",
-  },
-  {
-    name: "Contact",
-    path: "/contact",
-  },
-];
+
 export function AppNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState("");
@@ -47,7 +32,7 @@ export function AppNavigation() {
   };
 
   return (
-    <header className=" z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+    <header className=" z-70 sticky top-0 w-full bg-background/95 bg-white  border-b border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           <div className="shrink-0">
@@ -60,15 +45,15 @@ export function AppNavigation() {
             </Link>
           </div>
 
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
+          <nav className="hidden lg:flex items-center space-x-8">
+            {routes.map((link) => (
               <button
                 key={link.path}
                 onClick={() => {
                   setCurrentPage(link.path);
                   handleNavigation(link.path);
                 }}
-                className="text-sm font-medium transition-colors cursor-pointer hover:text-foreground/80 relative group text-foreground/60"
+                className="text-base font-medium transition-colors cursor-pointer hover:text-foreground/80 relative group text-foreground/60"
               >
                 {link.name}
               </button>
@@ -76,13 +61,15 @@ export function AppNavigation() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <CustomPillButton
               href="/portal"
               text="Sign in"
-              className="rounded-none border border-r-[#ff790a] border-b-[#ff790a]  bg-foreground text-background hover:bg-accent hover:text-accent-foreground transition-colors"
+              className="  bg-[#ff790a] text-white font-semibold rounded-md hover:bg-accent hover:text-accent-foreground transition-colors"
             />
           </div>
+
+          <MobileHamMenu/>
         </div>
       </div>
     </header>

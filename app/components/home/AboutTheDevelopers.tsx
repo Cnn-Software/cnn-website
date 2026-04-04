@@ -5,7 +5,7 @@ const AboutTheDevelopers = () => {
   return (
          <section
            id="developer"
-           className="py-24 lg:py-32 bg-background border-b border-border"
+           className="py-24 lg:py-32 bg-background "
          >
            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
@@ -54,6 +54,7 @@ const AboutTheDevelopers = () => {
                      </div>
                    </div>
                  </div>
+                
                </motion.div>
    
                <motion.div

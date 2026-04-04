@@ -1,63 +1,89 @@
 "use client";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import CustomPillButton from "../ui/CustomPillButton";
 import { fadeIn, staggerContainer } from "@/app/constants";
 
 const HeroSection = () => {
   const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(heroScroll, [0, 1], ["0%", "40%"]);
-  const heroOpacity = useTransform(heroScroll, [0, 1], [1, 0]);
+
+  const phrases = [
+    "Dream Takes Root.",
+    "Dream Becomes Home.",
+    "Dream Becomes Reality.",
+  ];
+
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % phrases.length);
+    }, 5000); // change every 3s
+
+    return () => clearInterval(interval);
+  }, [phrases.length]);
 
   return (
     <section
       ref={heroRef}
       className="relative h-screen min-h-[700px] w-full flex items-center justify-center overflow-hidden"
     >
-      <motion.div
-        style={{
-          y: heroY,
-          opacity: heroOpacity,
-        }}
-        className="absolute inset-0 z-0"
-      >
-        <img
-          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2400"
-          alt="Aerial view of CNN Urban Villa"
+      <div className="absolute inset-0 z-0 will-change-transform">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
           className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/60" />
-      </motion.div>
+        >
+          <source src="/videos/hero-playback.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/50" />
+      </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 ">
         <motion.div
           initial="hidden"
           animate="visible"
           variants={staggerContainer}
-          className="max-w-5xl"
+          className="max-w-5xl bg-black/40 p-8 md:p-12 lg:p-16 rounded-2xl border border-white/10 shadow-2xl"
         >
           <motion.div
             variants={fadeIn}
-            className="font-mono text-sm uppercase tracking-widest text-white/80 mb-6 flex items-center gap-3"
+            className=" text-xs md:text-sm uppercase tracking-widest text-white/80 mb-6 flex items-center gap-3"
           >
-            <span className="w-8 h-[1px] bg-white/50" />
+            <span className="w-8 h-[1px]  bg-white/50" />
             Premium Estate Development — Awka, Anambra State
           </motion.div>
           <motion.h1
             variants={fadeIn}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-white mb-8 leading-[1.05]"
+            className="text-3xl pr-10 md:pr-0  md:text-6xl lg:text-7xl font-bold tracking-tighter text-white mb-8 leading-[1.05]"
           >
             CNN Urban Villa.
             <br />
-            Where Vision Meets Ground.
+            Where Your{" "}
+            <span className="text-[#ff790a] inline-block relative overflow-hidden align-bottom">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={phrases[index]}
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
+                  transition={{
+                    duration: 0.6,
+                    ease: [0.76, 0, 0.24, 1],
+                  }}
+                  className="block"
+                >
+                  {phrases[index]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </motion.h1>
           <motion.p
             variants={fadeIn}
-            className="text-lg md:text-xl text-white/80 max-w-2xl mb-12 leading-relaxed"
+            className="text-base md:text-lg text-white/80 max-w-2xl mb-12 leading-relaxed"
           >
             A master-planned residential enclave in the Government Reserved
             Area. Uncompromising security, modern infrastructure, and
@@ -70,13 +96,13 @@ const HeroSection = () => {
             <CustomPillButton
               text="Explore the Estate"
               href="/"
-              className="rounded-none bg-white text-black hover:bg-accent hover:text-accent-foreground h-14 px-8 text-sm font-medium tracking-wide uppercase"
+              className="rounded-md bg-white text-[#ff790a] font-semibold hover:bg-accent hover:text-accent-foreground h-14 px-8 text-sm font-medium tracking-wide uppercase"
             />
 
             <CustomPillButton
               text="Book Inspection"
               href="/contact"
-              className="rounded-none border-white text-white hover:bg-white hover:text-black h-14 px-8 text-sm font-medium tracking-wide uppercase bg-transparent backdrop-blur-sm"
+              className="rounded-md border-white text-white hover:bg-white hover:text-black h-14 px-8 text-sm font-medium tracking-wide uppercase bg-transparent"
             />
           </motion.div>
         </motion.div>

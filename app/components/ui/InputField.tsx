@@ -31,7 +31,7 @@ const InputField = ({
         id={id}
         type={type}
         placeholder={placeholder}
-        className={`h-14 w-full rounded-none border border-foreground/20 bg-background px-3 outline-none focus:border-foreground ${
+        className={`h-14 w-full rounded-lg border border-white/5  px-3 outline-none focus:outline-none focus:ring-1 focus:ring-[#ff790a] ${
           inputClassName || ""
         }`}
         {...props}

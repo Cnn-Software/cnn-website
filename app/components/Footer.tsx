@@ -1,26 +1,26 @@
-"use client"
-import Link from "next/link"
+"use client";
+import Link from "next/link";
 
 export function Footer() {
   const handleScrollTo = (id: string) => {
-    const el = document.getElementById(id)
+    const el = document.getElementById(id);
     if (el)
       el.scrollIntoView({
-        behavior: 'smooth',
-      })
-  }
+        behavior: "smooth",
+      });
+  };
   return (
     <footer className="bg-background border-t border-border pt-20 pb-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-20">
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="block mb-6">
-              <span className="text-3xl font-bold tracking-tighter block">
-                CNN URBAN VILLA
-              </span>
-              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                by CNN Developers
-              </span>
+             
+              <img
+                src="/developers-logo.png"
+                className="h-17.5"
+                alt="CNN DEVELOPERS"
+              />
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               A premium estate development in the heart of Awka, Anambra State.
@@ -35,7 +35,7 @@ export function Footer() {
             <ul className="space-y-4">
               <li>
                 <button
-                  onClick={() => handleScrollTo('estate')}
+                  onClick={() => handleScrollTo("estate")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   Estate Overview
@@ -43,7 +43,7 @@ export function Footer() {
               </li>
               <li>
                 <button
-                  onClick={() => handleScrollTo('features')}
+                  onClick={() => handleScrollTo("features")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   Features & Amenities
@@ -51,7 +51,7 @@ export function Footer() {
               </li>
               <li>
                 <button
-                  onClick={() => handleScrollTo('masterplan')}
+                  onClick={() => handleScrollTo("masterplan")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   Masterplan
@@ -59,7 +59,7 @@ export function Footer() {
               </li>
               <li>
                 <button
-                  onClick={() => handleScrollTo('location')}
+                  onClick={() => handleScrollTo("location")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   Location
@@ -75,7 +75,7 @@ export function Footer() {
             <ul className="space-y-4">
               <li>
                 <button
-                  onClick={() => handleScrollTo('developer')}
+                  onClick={() => handleScrollTo("developer")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   About the Developer
@@ -83,7 +83,7 @@ export function Footer() {
               </li>
               <li>
                 <button
-                  onClick={() => handleScrollTo('why')}
+                  onClick={() => handleScrollTo("why")}
                   className="text-sm hover:text-accent transition-colors text-left"
                 >
                   Why This Estate
@@ -140,7 +140,7 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground font-mono">
-            &copy; {new Date().getFullYear()} CNN DEVELOPERS. ALL RIGHTS
+            &copy; {new Date().getFullYear()} CNN URBAN DEVELOPERS. ALL RIGHTS
             RESERVED.
           </p>
           <div className="flex space-x-6">
@@ -166,5 +166,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

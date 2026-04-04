@@ -49,7 +49,7 @@ const CnnOverview = () => {
     {
       src: "/model-4.png",
       alt: "Construction progress",
-      className: "top-[42%] right-[3%] w-[42%] md:w-[32%] aspect-video z-30",
+      className: " top-[42%] lg:top-[-20%] right-[3%] w-[42%] md:w-[32%] aspect-video z-30",
       y: y1,
       delay: 0.45,
     },

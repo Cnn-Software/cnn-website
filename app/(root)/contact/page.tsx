@@ -6,89 +6,102 @@ import InputField from "@/app/components/ui/InputField";
 
 const page = () => {
   return (
-    <div className="w-full pt-24 pb-32">
+    <div className="w-full pt-24 pb-28 bg-[#141414] text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial="hidden"
           animate="visible"
           variants={fadeIn}
-          className="max-w-4xl mb-24"
+          className="max-w-3xl mb-20"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8 leading-[1.1]">
-            Private Inquiries.
+          <div className="font-mono text-xs uppercase tracking-widest text-[#ff790a] mb-6">
+            Contact
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
+            Secure Your Position at
+            <br /> CNN Urban Villa.
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl">
-            We invite you to connect with our advisory team to discuss your real
-            estate objectives with absolute discretion.
+
+          <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-xl">
+            Speak directly with our advisory team to explore available plots,
+            pricing, and investment opportunities within CNN Urban Villa.
           </p>
         </motion.div>
 
         {/* Contact Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-28">
           {/* Left Column - Info */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeIn}
-            transition={{
-              delay: 0.1,
-            }}
+            transition={{ delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <div className="mb-16">
-              <h3 className="text-2xl font-bold tracking-tight mb-8">
-                Global Headquarters
+            <div className="mb-14">
+              <h3 className="text-xl font-semibold tracking-tight mb-6">
+                Estate Location
               </h3>
-              <div className="space-y-6 text-lg text-muted-foreground">
+
+              <div className="space-y-6 text-white/70">
                 <p>
-                  1000 Avenue of the Americas
+                  CNN Urban Villa
                   <br />
-                  Penthouse Suite
+                  Government Reserved Area (GRA)
                   <br />
-                  New York, NY 10018
+                  Awka, Anambra State
                 </p>
-                <div className="pt-4 border-t border-border">
-                  <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
+
+                <div className="pt-4 border-t border-white/10">
+                  <div className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">
                     Direct Line
                   </div>
                   <a
-                    href="tel:+12125550199"
-                    className="text-foreground hover:text-accent transition-colors font-medium"
+                    href="tel:+2347071115939"
+                    className="text-white hover:text-[#ff790a] transition-colors font-medium"
                   >
-                    +1 (212) 555-0199
+                    +234 707 111 5939
+                  </a>
+                  <a
+                    href="tel:+2347073749149"
+                    className="text-white hover:text-[#ff790a] block transition-colors font-medium"
+                  >
+                    +234 707 374 9149
                   </a>
                 </div>
-                <div className="pt-4 border-t border-border">
-                  <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
+
+                <div className="pt-4 border-t border-white/10">
+                  <div className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">
                     Email
                   </div>
                   <a
-                    href="mailto:inquiries@edifice.com"
-                    className="text-foreground hover:text-accent transition-colors font-medium"
+                    href="mailto:info@cnndevelopers.com"
+                    className="text-white hover:text-[#ff790a] transition-colors font-medium"
                   >
-                    inquiries@edifice.com
+                    info@cnndevelopers.com
                   </a>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold tracking-tight mb-8">
-                Press & Media
+              <h3 className="text-xl font-semibold tracking-tight mb-6">
+                Sales & Partnerships
               </h3>
-              <div className="space-y-6 text-lg text-muted-foreground">
-                <div className="pt-4 border-t border-border">
-                  <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    Media Relations
-                  </div>
-                  <a
-                    href="mailto:press@edifice.com"
-                    className="text-foreground hover:text-accent transition-colors font-medium"
-                  >
-                    press@edifice.com
-                  </a>
-                </div>
+              <div className="space-y-4 text-white/70">
+                <p className="text-sm leading-relaxed">
+                  For bulk purchases, partnerships, or development inquiries,
+                  reach out directly to our sales team.
+                </p>
+
+                <a
+                  href="mailto:sales@cnndevelopers.com"
+                  className="text-white hover:text-[#ff790a] transition-colors font-medium"
+                >
+                  sales@cnnurban.com
+                </a>
               </div>
             </div>
           </motion.div>
@@ -98,150 +111,90 @@ const page = () => {
             initial="hidden"
             animate="visible"
             variants={fadeIn}
-            transition={{
-              delay: 0.2,
-            }}
-            className="lg:col-span-7 bg-muted/30 p-8 lg:p-12 border border-border"
+            transition={{ delay: 0.2 }}
+            className="lg:col-span-7 bg-white/[0.03] backdrop-blur-sm p-6 sm:p-8 lg:p-10 border border-white/10 rounded-xl"
           >
-            <h3 className="text-3xl font-bold tracking-tight mb-8">
-              Connect with an Advisor
+            <h3 className="text-2xl font-semibold tracking-tight mb-6">
+              Speak with an Advisor
             </h3>
-            <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-             
-                  <InputField
-                    id="firstName"
-                    label="First Name"
-                    placeholder="Jane"
-                  />
 
-                  <InputField
-                    id="lastName"
-                    label="Last Name"
-                    placeholder="Doe"
-                  />
-               
-              </div>
+<form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <InputField
+      id="firstName"
+      label="First Name"
+      placeholder="John"
+      className="rounded-xl"
+    />
+    <InputField
+      id="lastName"
+      label="Last Name"
+      placeholder="Doe"
+      className="rounded-xl"
+    />
+  </div>
 
-              <div className="space-y-2">
-                  <InputField
-                    id="email"
-                    label="Email Address"
-                    placeholder="raymond@gmail.com"
-                  />
-              </div>
+  <InputField
+    id="email"
+    label="Email Address"
+    placeholder="you@example.com"
+    className="rounded-xl"
+  />
 
-              <div className="space-y-2">
-         
-                 <InputField
-                    id="phone"
-                    type="number"
-                    label="Phone Number"
-                    placeholder="+1 (555) 000-0000"
-                  />
-              </div>
+  <InputField
+    id="phone"
+    type="tel"
+    label="Phone Number"
+    placeholder="+234..."
+    className="rounded-xl"
+  />
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="interest"
-                  className="font-mono text-xs uppercase tracking-widest text-muted-foreground"
-                >
-                  Area of Interest
-                </label>
-                {/* <Select>
-                  <SelectTrigger className="rounded-none border-foreground/20 h-14 bg-background">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-none">
-                    <SelectItem value="buy">Acquiring a Property</SelectItem>
-                    <SelectItem value="sell">Selling a Property</SelectItem>
-                    <SelectItem value="advisory">General Advisory</SelectItem>
-                    <SelectItem value="press">Press Inquiry</SelectItem>
-                  </SelectContent>
-                </Select> */}
-              </div>
+  <div>
+    <label className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2 block">
+      Message
+    </label>
+    <textarea
+      rows={4}
+      className="w-full rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#ff790a] focus:bg-white/[0.04] transition-all resize-none"
+      placeholder="Tell us what you're interested in..."
+    />
+  </div>
 
-              <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="font-mono text-xs uppercase tracking-widest text-muted-foreground"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className="flex w-full rounded-none border border-foreground/20 bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-none"
-                  placeholder="How may we assist you?"
-                />
-              </div>
-
-              <CustomPillButton
-                text="Submit Inquiry"
-                className="w-full  bg-black text-white rounded-[8px] hover:bg-accent hover:text-accent-foreground h-14 text-sm font-medium tracking-wide uppercase mt-8 border "
-              />
-            </form>
+  <CustomPillButton
+    text="Submit Inquiry"
+    className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-black hover:opacity-90 transition shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
+  />
+</form>
           </motion.div>
         </div>
 
-        {/* Global Offices */}
+        {/* Location Highlight instead of irrelevant global offices */}
         <section>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">
-              Global Presence
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="max-w-5xl"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+              Located in the Heart of Awka GRA
             </h2>
-            <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mt-4 md:mt-0">
-              Offices
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
-            {[
-              {
-                city: "New York",
-                address: "1000 Avenue of the Americas",
-                img: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800",
-              },
-              {
-                city: "London",
-                address: "15 Berkeley Square, Mayfair",
-                img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800",
-              },
-              {
-                city: "Los Angeles",
-                address: "9000 Sunset Boulevard",
-                img: "https://images.unsplash.com/photo-1580659324420-c2288ff0f4e1?w=800",
-              },
-            ].map((office, idx) => (
-              <motion.div
-                key={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{
-                  once: true,
-                }}
-                variants={fadeIn}
-                transition={{
-                  delay: idx * 0.1,
-                }}
-                className="group"
-              >
-                <div className="aspect-[16/9] bg-muted mb-6 overflow-hidden">
-                  <img
-                    src={office.img}
-                    alt={office.city}
-                    className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="text-2xl font-bold tracking-tight mb-2">
-                  {office.city}
-                </h3>
-                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  {office.address}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+            <p className="text-white/60 max-w-2xl mb-10">
+              CNN Urban Villa is strategically positioned within Awka’s most
+              prestigious district, offering accessibility, security, and long-
+              term value.
+            </p>
+
+            <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10">
+              <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200"
+                alt="Estate location"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
+              />
+            </div>
+          </motion.div>
         </section>
       </div>
     </div>

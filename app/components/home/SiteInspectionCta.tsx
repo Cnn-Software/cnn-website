@@ -13,7 +13,7 @@ const SiteInspectionCta = () => {
           <CustomPillButton
             href="/contact"
             text="Schedule Visit"
-            className="rounded-none bg-background text-foreground hover:bg-accent hover:text-accent-foreground h-14 px-10 text-sm font-medium tracking-wide uppercase shrink-0 border"
+            className=" bg-background text-foreground rounded-md hover:bg-accent hover:text-accent-foreground h-14 px-10 text-sm font-medium tracking-wide uppercase shrink-0 border"
           />
         </div>
       </div>

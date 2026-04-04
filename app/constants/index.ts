@@ -108,19 +108,19 @@ export const DEVELOPMENT_PROGRESS =[
               stage: "Phase 01",
               title: "Land Clearing & Survey",
               status: "Completed",
-              img: "https://images.unsplash.com/photo-1765972280045-7d0e47b376e3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bGFuZCUyMGNsZWFyaW5nJTIwYW5kJTIwc3VydmV5fGVufDB8fDB8fHwy",
+              img: "/land-clearing.png",
             },
             {
               stage: "Phase 02",
               title: "Perimeter Fencing",
               status: "Ongoing",
-              img: "https://images.unsplash.com/photo-1551287248-8daa33215f85?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHdhbGwlMjBmZW5jZXxlbnwwfHwwfHx8Mg%3D%3D",
+              img: "/perimeter-fencing.png",
             },
             {
               stage: "Phase 03",
               title: "Road & Drainage Network",
               status: "Completed",
-              img: "https://images.unsplash.com/photo-1749211783782-8ffe9ca5e681?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTR8fGRyYWluYWdlJTIwc3lzdGVtfGVufDB8fDB8fHwy",
+              img: "/road-drainagePlan.png",
             },
             {
               stage: "Phase 04",
@@ -129,3 +129,23 @@ export const DEVELOPMENT_PROGRESS =[
               img: "/cnn-street-lights.png",
             },
           ]
+
+
+          export const routes = [
+            {
+              name: "The Estate",
+              path: "/#estate",
+            },
+            {
+              name: "About",
+              path: "/about",
+            },
+            {
+              name: "Location",
+              path: "/#location",
+            },
+            {
+              name: "Contact",
+              path: "/contact",
+            },
+          ];

@@ -50,39 +50,40 @@ const StorySection = () => {
               </div>
             </motion.div>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{
-                once: true,
-                margin: "-100px",
-              }}
-              variants={fadeIn}
-              className="relative h-[500px] md:h-[600px] w-full"
-            >
-              {/* Staggered Images */}
-              <div className="absolute top-0 right-0 w-[65%] aspect-[4/5] rounded-xl overflow-hidden z-10 border border-white/10 group">
-                <img
-                  src="https://images.unsplash.com/photo-1541888087425-d81bb19240f5?w=800"
-                  alt="Construction"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                />
-              </div>
-              <div className="absolute bottom-[10%] left-0 w-[55%] aspect-square rounded-xl overflow-hidden z-20 border border-white/10 group">
-                <img
-                  src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800"
-                  alt="Land surveying"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                />
-              </div>
-              <div className="absolute top-[20%] left-[15%] w-[40%] aspect-[3/4] rounded-xl overflow-hidden z-30 border-2 border-[#141414] group shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
-                  alt="Finished estate"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                />
-              </div>
-            </motion.div>
+          <motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, margin: "-100px" }}
+  variants={fadeIn}
+  className="relative h-[500px] md:h-[600px] w-full group"
+>
+  {/* Back image */}
+  <div className="absolute top-0 right-0 w-[65%] aspect-[4/5] rounded-xl overflow-hidden z-10   transition-all duration-500
+    group-hover:translate-x-[20%] group-hover:-translate-y-[20%] group-hover:rotate-[-8deg] group-hover:scale-[0.95]">
+    <img
+      src="/showcase3.png"
+      className="w-full h-full object-cover"
+    />
+  </div>
+
+  {/* Left image */}
+  <div className="absolute bottom-[10%] left-0 w-[55%] aspect-square rounded-xl overflow-hidden z-20  transition-all duration-500
+    group-hover:-translate-x-[20%] group-hover:translate-y-[20%] group-hover:rotate-[8deg] group-hover:scale-[0.95]">
+    <img
+      src="/showcase5.png"
+      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+    />
+  </div>
+
+  {/* Front image */}
+  <div className="absolute top-[20%] left-[15%] w-[40%] aspect-[3/4] rounded-xl overflow-hidden z-30   shadow-2xl transition-all duration-500
+    group-hover:translate-x-[45%] group-hover:-translate-y-[25%] group-hover:rotate-[12deg] group-hover:scale-[1.05]">
+    <img
+      src="/showcase2.png"
+      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+    />
+  </div>
+</motion.div>
           </div>
         </div>
       </section>
