@@ -35,7 +35,7 @@ const MasterPlan = () => {
                    <div className="flex justify-between items-center">
                      <span className="text-muted-foreground">Plot Sizes</span>
                      <span className="font-mono font-medium">
-                       500sqm & 1000sqm
+                       500sqm, 750sqm & 1000sqm
                      </span>
                    </div>
                    <div className="flex justify-between items-center">
@@ -49,8 +49,13 @@ const MasterPlan = () => {
                      <span className="font-mono font-medium">15% Dedicated</span>
                    </div>
                    <div className="flex justify-between items-center">
-                     <span className="text-muted-foreground">Title Document</span>
+                     <span className="text-muted-foreground">Title</span>
+                     <div className='flex flex-col'>
+                       <span className="font-mono font-medium">Registerd Surv.</span>
+                     <span className="font-mono font-medium">Deed of Subdivision</span>
                      <span className="font-mono font-medium">C of O</span>
+                     </div>
+                    
                    </div>
                  </div>
                </motion.div>

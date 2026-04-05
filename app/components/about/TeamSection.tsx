@@ -13,7 +13,7 @@ const TeamSection = () => {
             Leadership
           </p>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-            The Vision Behind the Development
+            Meet the CEO
           </h2>
         </div>
 

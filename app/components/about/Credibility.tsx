@@ -6,7 +6,7 @@ const Credibility = () => {
   return (
     <section className="py-24 lg:py-32 border-t bg-[#141414] border-white/5 relative">
       <div
-        className="absolute top-0 left-0 w-full h-[1px]"
+        className="absolute top-0 left-0 w-full h-px"
         style={{
           background:
             "linear-gradient(90deg, transparent 0%, #ff790a 50%, transparent 100%)",
@@ -23,25 +23,25 @@ const Credibility = () => {
             margin: "-50px",
           }}
           variants={staggerContainer}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 text-center"
         >
           {[
             {
-              value: "500",
+              value: "100+",
+              prefix:"+",
               label: "Plots Sold",
             },
             {
-              value: "10",
+              value: "65",
+              prefix:"%",
               label: "Estates Developed",
             },
             {
-              value: "2,000",
+              value: "20",
+              prefix:"+",
               label: "Happy Clients",
             },
-            {
-              value: "12",
-              label: "Years Experience",
-            },
+
           ].map((stat, idx) => (
             <motion.div
               key={idx}
@@ -55,7 +55,7 @@ const Credibility = () => {
                   enableScrollSpy
                   scrollSpyOnce
                 />
-                <span>+</span>
+                <span>{stat.prefix}</span>
               </div>
               <div
                 className="text-xs font-medium uppercase tracking-widest"

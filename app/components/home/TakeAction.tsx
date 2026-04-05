@@ -47,7 +47,7 @@ const TakeAction = () => {
 
             <CustomPillButton
               href="/contact"
-              text="Speak to an Advisor"
+              text="Speak to a Realtor"
               className="h-14 px-8 text-sm font-medium tracking-wide uppercase rounded-md border border-white/30 text-white hover:bg-white hover:text-black transition"
             />
           </div>

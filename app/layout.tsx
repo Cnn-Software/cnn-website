@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import { AppNavigation } from "./components/AppNavigation";
+
 import { Footer } from "./components/Footer";
+import AppNavigation from "./components/AppNavigation";
 
 const poppins = Poppins({
   subsets: ["latin"],

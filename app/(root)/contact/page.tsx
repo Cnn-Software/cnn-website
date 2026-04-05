@@ -123,13 +123,13 @@ const page = () => {
     <InputField
       id="firstName"
       label="First Name"
-      placeholder="John"
+      placeholder="Chinedu"
       className="rounded-xl"
     />
     <InputField
       id="lastName"
       label="Last Name"
-      placeholder="Doe"
+      placeholder="Okoli"
       className="rounded-xl"
     />
   </div>
@@ -137,7 +137,7 @@ const page = () => {
   <InputField
     id="email"
     label="Email Address"
-    placeholder="you@example.com"
+    placeholder="neduokoli@example.com"
     className="rounded-xl"
   />
 
@@ -162,7 +162,7 @@ const page = () => {
 
   <CustomPillButton
     text="Submit Inquiry"
-    className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-black hover:opacity-90 transition shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
+    className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-white hover:opacity-90 transition shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
   />
 </form>
           </motion.div>

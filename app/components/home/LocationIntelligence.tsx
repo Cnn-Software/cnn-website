@@ -44,24 +44,24 @@ const LocationIntelligence = () => {
           >
             {[
               {
-                time: "5 Mins",
-                desc: "From Awka City Center & Major Malls",
-              },
-              {
                 time: "10 Mins",
-                desc: "From Nnamdi Azikiwe University (UNIZIK)",
+                desc: "From International Convention Center",
               },
               {
                 time: "15 Mins",
-                desc: "From Anambra State Government House",
+                desc: "From Ikenga Mall",
               },
               {
-                time: "Direct",
-                desc: "Access from the Enugu-Onitsha Expressway",
+                time: "6 Mins",
+                desc: "From Nnamdi Azikiwe Uni.",
               },
               {
-                time: "20 Mins",
-                desc: "From Onitsha Commercial Hub",
+                time: "10 Mins",
+                desc: "From Stanel World",
+              },
+              {
+                time: "15 minutes",
+                desc: "From government house",
               },
             ].map((loc, i) => (
               <motion.div

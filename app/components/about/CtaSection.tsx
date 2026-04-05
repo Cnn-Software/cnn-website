@@ -47,7 +47,7 @@ const CtaSection = () => {
               />
 
               <CustomPillButton
-                text="Speak to an Advisor"
+                text="Speak to a Realtor"
                 href="/contact"
                 className="rounded-none border-white/20 bg-white/10 h-14 px-10 text-sm font-medium tracking-wide uppercase transition-all duration-300"
               />
