@@ -1,5 +1,3 @@
-
-
 import ContactEmail from "@/app/emails/ContactEmail";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
@@ -36,4 +34,3 @@ export async function POST(req: Request) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 }
-
