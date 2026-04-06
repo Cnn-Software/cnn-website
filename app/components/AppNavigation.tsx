@@ -143,7 +143,7 @@ function AppNavigation() {
                   <X className="w-6 h-6" />
                 ) : (
                   <Menu
-                    className={`w-6 h-6 lg:text-white ${scrolled ? "text-black" : "text-white"}`}
+                    className={`w-6 h-6  text-black`}
                   />
                 )}
               </motion.div>

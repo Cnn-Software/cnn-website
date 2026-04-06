@@ -252,7 +252,7 @@ const HeroSectionV2 = () => {
                   <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="w-3 h-3 fill-current" />
                   </span>
-                  Watch Film
+                  Watch Intro
                 </button>
               </motion.div>
             </div>
