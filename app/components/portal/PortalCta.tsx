@@ -53,12 +53,9 @@ const PortalCta = () => {
             <InputField
               id="email"
               type="email"
-              style={{
-                borderColor: "rgba(255, 255, 255, 0.1)",
-                color: "#f0f0f0",
-              }}
+            
               placeholder="Enter your email"
-              className="h-12 rounded-xl border bg-transparent text-sm flex-1 w-full placeholder:text-white/20"
+              className="rounded-xl text-white "
             />
 
             <button
