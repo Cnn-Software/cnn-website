@@ -83,6 +83,7 @@ export default function NotFound() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
               >
+                
                 <div className="bg-white/80 backdrop-blur-xl border border-stone-200/50 p-8 rounded-2xl shadow-sm">
                   <div className="flex items-start gap-4 mb-6">
                     <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
