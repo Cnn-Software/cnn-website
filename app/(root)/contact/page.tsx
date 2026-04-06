@@ -1,14 +1,99 @@
 "use client";
 import { fadeIn } from "@/app/constants";
 import { motion } from "framer-motion";
-import CustomPillButton from "../../components/ui/CustomPillButton";
 import InputField from "@/app/components/ui/InputField";
+import { useState } from "react";
 
 const page = () => {
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  const validateForm = () => {
+    if (
+      !form.firstName.trim() ||
+      !form.lastName.trim() ||
+      !form.email.trim() ||
+      !form.phone.trim() ||
+      !form.message.trim()
+    ) {
+      return "All fields are required";
+    }
+
+    if (!form.email.includes("@")) {
+      return "Invalid email address";
+    }
+
+    return null;
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { id, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+  };
+  const sendEmail = async () => {
+    const validationError = validateForm();
+
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+      setSuccess(false);
+
+      const res = await fetch("/api/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      console.log("Response:", data);
+
+      if (!res.ok) {
+        setError("Failed to send inquiry");
+        return;
+      }
+
+      setSuccess(true);
+
+      setForm({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (err) {
+      console.error("Fetch error:", err);
+      setError("Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="w-full pt-24 pb-28 bg-[#141414] text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           initial="hidden"
           animate="visible"
@@ -115,56 +200,84 @@ const page = () => {
             className="lg:col-span-7 bg-white/[0.03] backdrop-blur-sm p-6 sm:p-8 lg:p-10 border border-white/10 rounded-xl"
           >
             <h3 className="text-2xl font-semibold tracking-tight mb-6">
-              Speak with an Advisor
+              Speak with a Realtor
             </h3>
 
-<form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-    <InputField
-      id="firstName"
-      label="First Name"
-      placeholder="Chinedu"
-      className="rounded-xl"
-    />
-    <InputField
-      id="lastName"
-      label="Last Name"
-      placeholder="Okoli"
-      className="rounded-xl"
-    />
-  </div>
+            <form
+              className="space-y-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendEmail();
+              }}
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <InputField
+                  id="firstName"
+                  label="First Name"
+                  placeholder="Chinedu"
+                  className="rounded-xl"
+                  value={form.firstName}
+                  onChange={handleChange}
+                />
 
-  <InputField
-    id="email"
-    label="Email Address"
-    placeholder="neduokoli@example.com"
-    className="rounded-xl"
-  />
+                <InputField
+                  id="lastName"
+                  label="Last Name"
+                  placeholder="Okoli"
+                  className="rounded-xl"
+                  value={form.lastName}
+                  onChange={handleChange}
+                />
 
-  <InputField
-    id="phone"
-    type="tel"
-    label="Phone Number"
-    placeholder="+234..."
-    className="rounded-xl"
-  />
+                <InputField
+                  id="email"
+                  label="Email Address"
+                  placeholder="neduokoli@example.com"
+                  className="rounded-xl"
+                  value={form.email}
+                  onChange={handleChange}
+                />
 
-  <div>
-    <label className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2 block">
-      Message
-    </label>
-    <textarea
-      rows={4}
-      className="w-full rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#ff790a] focus:bg-white/[0.04] transition-all resize-none"
-      placeholder="Tell us what you're interested in..."
-    />
-  </div>
+                <InputField
+                  id="phone"
+                  type="tel"
+                  label="Phone Number"
+                  placeholder="+234..."
+                  className="rounded-xl"
+                  value={form.phone}
+                  onChange={handleChange}
+                />
+              </div>
 
-  <CustomPillButton
-    text="Submit Inquiry"
-    className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-white hover:opacity-90 transition shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
-  />
-</form>
+              <div>
+                <label className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2 block">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  rows={4}
+                  value={form.message}
+                  onChange={handleChange}
+                  className="w-full rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#ff790a] focus:bg-white/[0.04] transition-all resize-none"
+                  placeholder="Tell us what you're interested in..."
+                />
+              </div>
+              {error && <p className="text-red-400 text-sm">{error}</p>}
+
+              {success && (
+                <p className="text-green-400 text-sm">
+                  Inquiry sent successfully.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
+              >
+                {loading ? "Sending..." : "Submit Inquiry"}
+              </button>
+            </form>
           </motion.div>
         </div>
 

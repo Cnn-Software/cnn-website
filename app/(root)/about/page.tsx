@@ -1,4 +1,5 @@
 "use client";
+import AboutGallery from "@/app/components/about/AboutGallery";
 import CoreValues from "@/app/components/about/CoreValues";
 import Credibility from "@/app/components/about/Credibility";
 import CtaSection from "@/app/components/about/CtaSection";
@@ -13,6 +14,7 @@ export default function page() {
       <StorySection />
       <CoreValues />
       <TeamSection />
+      <AboutGallery/>
       <Credibility />
       <CtaSection />
     </div>

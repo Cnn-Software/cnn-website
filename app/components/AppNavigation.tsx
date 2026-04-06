@@ -3,15 +3,20 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { routes } from "../constants";
 
-  function AppNavigation() {
+function AppNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  
+
   const router = useRouter();
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -30,7 +35,7 @@ import { routes } from "../constants";
   // Handle navigation with smooth scroll
   const handleNavigation = (path: string) => {
     setIsOpen(false);
-    
+
     if (path.includes("#")) {
       const id = path.split("#")[1];
       if (pathname === "/") {
@@ -55,30 +60,35 @@ import { routes } from "../constants";
     <>
       <motion.header
         initial={{ y: -100 }}
-        animate={{ 
+        animate={{
           y: hidden ? -100 : 0,
-          backgroundColor: scrolled ? "rgba(255, 255, 255, 0.9)" : "rgba(255, 255, 255, 0)",
-          backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
+          backgroundColor: scrolled
+            ? "rgba(255, 255, 255, 0.95)"
+            : "rgba(255, 255, 255, 0.85)",
+          backdropFilter: "blur(12px) saturate(180%)",
         }}
         transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300  ${
           scrolled ? "border-stone-200/50 shadow-sm" : "border-transparent"
         }`}
       >
-        <div className="container mx-auto px-6 lg:px-8">
+        <div className="container mx-auto px-5 lg:px-0">
           <div className="flex h-20 items-center justify-between">
-            
-            {/* Logo - Clean, no bg */}
-            <Link href="/" className="relative z-50 group bg-stone-100 overflow-hidden rounded-full scale-[0.8]">
-             <img src="/cnn-logo.png" className="h-[60px] " alt="" />
+            <Link
+              href="/"
+              className="relative z-50 group  overflow-hidden rounded-full scale-[0.8]"
+            >
+              <img src="/cnn-logo.png" className="h-[60px] " alt="" />
             </Link>
 
             {/* Desktop Navigation - Centered, minimal */}
             <nav className="hidden lg:flex items-center gap-3">
               {routes.map((link) => {
-                const isActive = pathname === link.path || pathname.startsWith(link.path + "/");
+                const isActive =
+                  pathname === link.path ||
+                  pathname.startsWith(link.path + "/");
                 const isHash = link.path.includes("#");
-                
+
                 return (
                   <button
                     key={link.path}
@@ -86,15 +96,17 @@ import { routes } from "../constants";
                     className="relative px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors group cursor-pointer"
                   >
                     <span className="relative z-10">{link.name}</span>
-                    
+
                     {/* Active/Hover indicator */}
                     <motion.div
                       className={`absolute inset-0 rounded-full bg-stone-100 ${
-                        isActive && !isHash ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                        isActive && !isHash
+                          ? "opacity-100"
+                          : "opacity-0 group-hover:opacity-100"
                       } transition-opacity`}
                       layoutId="nav-bg"
                     />
-                    
+
                     {/* Underline for non-active */}
                     {!isActive && (
                       <span className="absolute bottom-1 left-4 right-4 h-px bg-stone-950 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
@@ -114,7 +126,6 @@ import { routes } from "../constants";
                   Client Portal
                   <ArrowUpRight className="w-4 h-4 transition-transform " />
                 </span>
-              
               </button>
             </div>
 
@@ -128,7 +139,13 @@ import { routes } from "../constants";
                 animate={{ rotate: isOpen ? 90 : 0 }}
                 transition={{ duration: 0.2 }}
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className={`w-6 h-6 lg:text-white ${scrolled ? "text-black":"text-white"}`} />}
+                {isOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu
+                    className={`w-6 h-6 lg:text-white ${scrolled ? "text-black" : "text-white"}`}
+                  />
+                )}
               </motion.div>
             </button>
           </div>
@@ -175,10 +192,10 @@ import { routes } from "../constants";
                 >
                   Client Portal
                 </button>
-                
+
                 <div className="mt-8 flex justify-between text-sm text-stone-500">
                   <span>Awka, Anambra State</span>
-                  <span>+234 000 000 0000</span>
+                  <span>+234 707 111 5939</span>
                 </div>
               </motion.div>
             </div>
@@ -188,6 +205,5 @@ import { routes } from "../constants";
     </>
   );
 }
-
 
 export default AppNavigation;

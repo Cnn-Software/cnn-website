@@ -141,7 +141,7 @@ const HeroSectionV2 = () => {
         className="relative z-20 h-full flex flex-col justify-center"
         style={{ opacity: contentOpacity, y: contentY }}
       >
-        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
+        <div className="container mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-8 items-end pb-20">
             
             <div className="lg:col-span-8 space-y-8">
