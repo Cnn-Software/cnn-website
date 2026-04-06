@@ -120,13 +120,13 @@ export const DEVELOPMENT_PROGRESS =[
               stage: "Phase 03",
               title: "Road & Drainage Network",
               status: "Completed",
-              img: "/road-drainagePlan.png",
+              img: "/drainage-system.png",
             },
             {
               stage: "Phase 04",
               title: "Utility Connections",
               status: "Planned",
-              img: "/cnn-street-lights.png",
+              img: "/utility-connections.png",
             },
           ]
 

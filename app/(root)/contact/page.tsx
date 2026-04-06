@@ -291,13 +291,14 @@ const page = () => {
             className="max-w-5xl"
           >
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-              Located in the Heart of Awka GRA
+              Located in the Heart of Awka 2.0
             </h2>
 
             <p className="text-white/60 max-w-2xl mb-10">
-              CNN Urban Villa is strategically positioned within Awka’s most
-              prestigious district, offering accessibility, security, and long-
-              term value.
+              A forward-thinking initiative by the Anambra State Government,
+              Awka 2.0 is a carefully mapped-out expansion of the capital,
+              designed to ease congestion, open up new economic hubs, and
+              introduce a more structured, modern way of living.
             </p>
 
             <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10">

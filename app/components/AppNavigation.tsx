@@ -93,13 +93,13 @@ function AppNavigation() {
                   <button
                     key={link.path}
                     onClick={() => handleNavigation(link.path)}
-                    className="relative px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors group cursor-pointer"
+                    className="relative px-4 py-2 text-sm font-medium text-black hover:text-stone-950 transition-colors group cursor-pointer"
                   >
                     <span className="relative z-10">{link.name}</span>
 
                     {/* Active/Hover indicator */}
                     <motion.div
-                      className={`absolute inset-0 rounded-full bg-stone-100 ${
+                      className={`absolute inset-0  ${
                         isActive && !isHash
                           ? "opacity-100"
                           : "opacity-0 group-hover:opacity-100"

@@ -47,19 +47,19 @@ const TeaserSection = () => {
             icon: CreditCard,
             title: "Payment Tracking",
             desc: "Monitor installments, view payment history, and manage your investment schedule.",
-            img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600",
+            img: "/portal-tracking.png",
           },
           {
             icon: Bell,
             title: "Smart Notifications",
             desc: "Real-time alerts for estate updates, security events, and community announcements.",
-            img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",
+            img: "/portal-notification.png",
           },
           {
             icon: MapPin,
             title: "Estate Map",
             desc: "Interactive map showing plot allocations, infrastructure, and development progress.",
-            img: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600",
+            img: "/portal-map.png",
           },
         ].map((feature, i) => (
           <motion.div

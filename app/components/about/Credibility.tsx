@@ -28,20 +28,19 @@ const Credibility = () => {
           {[
             {
               value: "100+",
-              prefix:"+",
+              prefix: "+",
               label: "Plots Sold",
             },
             {
               value: "65",
-              prefix:"%",
-              label: "Estates Developed",
+              prefix: "%",
+              label: "Development Complete",
             },
             {
               value: "20",
-              prefix:"+",
+              prefix: "+",
               label: "Happy Clients",
             },
-
           ].map((stat, idx) => (
             <motion.div
               key={idx}
