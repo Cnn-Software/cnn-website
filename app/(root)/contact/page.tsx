@@ -1,4 +1,5 @@
 "use client";
+
 import { fadeIn } from "@/app/constants";
 import { motion } from "framer-motion";
 import InputField from "@/app/components/ui/InputField";
@@ -12,6 +13,7 @@ const page = () => {
     phone: "",
     message: "",
   });
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -23,30 +25,21 @@ const page = () => {
       !form.email.trim() ||
       !form.phone.trim() ||
       !form.message.trim()
-    ) {
-      return "All fields are required";
-    }
+    ) return "All fields are required";
 
-    if (!form.email.includes("@")) {
-      return "Invalid email address";
-    }
-
+    if (!form.email.includes("@")) return "Invalid email address";
     return null;
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { id, value } = e.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [id]: value,
-    }));
+    setForm((prev) => ({ ...prev, [id]: value }));
   };
+
   const sendEmail = async () => {
     const validationError = validateForm();
-
     if (validationError) {
       setError(validationError);
       return;
@@ -59,15 +52,9 @@ const page = () => {
 
       const res = await fetch("/api/emails", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
-      const data = await res.json();
-
-      console.log("Response:", data);
 
       if (!res.ok) {
         setError("Failed to send inquiry");
@@ -83,8 +70,7 @@ const page = () => {
         phone: "",
         message: "",
       });
-    } catch (err) {
-      console.error("Fetch error:", err);
+    } catch {
       setError("Something went wrong");
     } finally {
       setLoading(false);
@@ -92,79 +78,72 @@ const page = () => {
   };
 
   return (
-    <div className="w-full pt-24 pb-28 bg-[#141414] text-white">
+    <div className="w-full min-h-screen bg-[#141414] text-white pt-[92px] sm:pt-[100px] lg:pt-[120px] pb-20 sm:pb-28">
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* HEADER */}
         <motion.div
           initial="hidden"
           animate="visible"
           variants={fadeIn}
-          className="max-w-3xl mb-20"
+          className="max-w-3xl mb-14 sm:mb-20 lg:mb-24"
         >
-          <div className="font-mono text-xs uppercase tracking-widest text-[#ff790a] mb-6">
+          <div className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#ff790a] mb-4 sm:mb-6">
             Contact
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
-            Secure Your Position at
-            <br /> CNN Urban Villa.
-          </h1>
+<h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
+  Step Into Ownership today!
+</h1>
 
-          <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-xl">
-            Speak directly with our advisory team to explore available plots,
-            pricing, and investment opportunities within CNN Urban Villa.
+          <p className="text-sm sm:text-lg text-white/60 leading-relaxed max-w-xl">
+            Speak directly with our advisory team about plots, pricing, and investment opportunities.
           </p>
         </motion.div>
 
-        {/* Contact Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-28">
-          {/* Left Column - Info */}
+        {/* GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 mb-20 sm:mb-28">
+
+          {/* LEFT */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeIn}
             transition={{ delay: 0.1 }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 space-y-10"
           >
-            <div className="mb-14">
-              <h3 className="text-xl font-semibold tracking-tight mb-6">
+            <div>
+              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Estate Location
               </h3>
 
-              <div className="space-y-6 text-white/70">
+              <div className="space-y-4 text-white/70 text-sm sm:text-base">
                 <p>
-                  CNN Urban Villa
-                  <br />
-                  Government Reserved Area (GRA)
-                  <br />
-                  Awka, Anambra State
+                  CNN Urban Villa<br />
+                  GRA, Awka<br />
+                  Anambra State
                 </p>
 
-                <div className="pt-4 border-t border-white/10">
-                  <div className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">
+                <div className="pt-4 border-t border-white/10 space-y-2">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">
                     Direct Line
                   </div>
-                  <a
-                    href="tel:+2347071115939"
-                    className="text-white hover:text-[#ff790a] transition-colors font-medium"
-                  >
+
+                  <a href="tel:+2347071115939" className="block hover:text-[#ff790a]">
                     +234 707 111 5939
                   </a>
-                  <a
-                    href="tel:+2347073749149"
-                    className="text-white hover:text-[#ff790a] block transition-colors font-medium"
-                  >
+                  <a href="tel:+2347073749149" className="block hover:text-[#ff790a]">
                     +234 707 374 9149
                   </a>
                 </div>
 
                 <div className="pt-4 border-t border-white/10">
-                  <div className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">
                     Email
                   </div>
-                  <a
-                    href="mailto:info@cnndevelopers.com"
-                    className="text-white hover:text-[#ff790a] transition-colors font-medium"
-                  >
+
+                  <a href="mailto:info@cnndevelopers.com" className="hover:text-[#ff790a]">
                     info@cnndevelopers.com
                   </a>
                 </div>
@@ -172,108 +151,61 @@ const page = () => {
             </div>
 
             <div>
-              <h3 className="text-xl font-semibold tracking-tight mb-6">
+              <h3 className="text-lg sm:text-xl font-semibold mb-4">
                 Sales & Partnerships
               </h3>
-              <div className="space-y-4 text-white/70">
-                <p className="text-sm leading-relaxed">
-                  For bulk purchases, partnerships, or development inquiries,
-                  reach out directly to our sales team.
-                </p>
+              <p className="text-sm text-white/60 mb-3">
+                For bulk purchases or partnerships.
+              </p>
 
-                <a
-                  href="mailto:sales@cnndevelopers.com"
-                  className="text-white hover:text-[#ff790a] transition-colors font-medium"
-                >
-                  sales@cnnurban.com
-                </a>
-              </div>
+              <a href="mailto:sales@cnndevelopers.com" className="hover:text-[#ff790a]">
+                sales@cnnurban.com
+              </a>
             </div>
           </motion.div>
 
-          {/* Right Column - Form */}
+          {/* RIGHT FORM */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeIn}
             transition={{ delay: 0.2 }}
-            className="lg:col-span-7 bg-white/[0.03] backdrop-blur-sm p-6 sm:p-8 lg:p-10 border border-white/10 rounded-xl"
+            className="lg:col-span-7 bg-white/[0.03] p-4 sm:p-6 lg:p-10 border border-white/10 rounded-xl"
           >
-            <h3 className="text-2xl font-semibold tracking-tight mb-6">
+            <h3 className="text-xl sm:text-2xl font-semibold mb-6">
               Speak with a Realtor
             </h3>
 
             <form
-              className="space-y-6"
+              className="space-y-5 sm:space-y-6"
               onSubmit={(e) => {
                 e.preventDefault();
                 sendEmail();
               }}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <InputField
-                  id="firstName"
-                  label="First Name"
-                  placeholder="Chinedu"
-                  className="rounded-xl"
-                  value={form.firstName}
-                  onChange={handleChange}
-                />
-
-                <InputField
-                  id="lastName"
-                  label="Last Name"
-                  placeholder="Okoli"
-                  className="rounded-xl"
-                  value={form.lastName}
-                  onChange={handleChange}
-                />
-
-                <InputField
-                  id="email"
-                  label="Email Address"
-                  placeholder="neduokoli@example.com"
-                  className="rounded-xl"
-                  value={form.email}
-                  onChange={handleChange}
-                />
-
-                <InputField
-                  id="phone"
-                  type="tel"
-                  label="Phone Number"
-                  placeholder="+234..."
-                  className="rounded-xl"
-                  value={form.phone}
-                  onChange={handleChange}
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <InputField id="firstName" label="First Name" value={form.firstName} onChange={handleChange} />
+                <InputField id="lastName" label="Last Name" value={form.lastName} onChange={handleChange} />
+                <InputField id="email" label="Email" value={form.email} onChange={handleChange} />
+                <InputField id="phone" label="Phone" value={form.phone} onChange={handleChange} />
               </div>
 
-              <div>
-                <label className="font-mono text-xs uppercase tracking-widest text-white/40 mb-2 block">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#ff790a] focus:bg-white/[0.04] transition-all resize-none"
-                  placeholder="Tell us what you're interested in..."
-                />
-              </div>
+              <textarea
+                id="message"
+                rows={4}
+                value={form.message}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 text-sm focus:ring-1 focus:ring-[#ff790a] resize-none"
+                placeholder="Tell us what you're interested in..."
+              />
+
               {error && <p className="text-red-400 text-sm">{error}</p>}
-
-              {success && (
-                <p className="text-green-400 text-sm">
-                  Inquiry sent successfully.
-                </p>
-              )}
+              {success && <p className="text-green-400 text-sm">Sent successfully.</p>}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-14 text-sm font-medium tracking-wide uppercase rounded-xl bg-[#ff790a] text-white hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_30px_rgba(255,121,10,0.15)]"
+                className="w-full h-12 sm:h-14 text-xs sm:text-sm uppercase tracking-wide rounded-xl bg-[#ff790a] text-white disabled:opacity-50"
               >
                 {loading ? "Sending..." : "Submit Inquiry"}
               </button>
@@ -281,7 +213,7 @@ const page = () => {
           </motion.div>
         </div>
 
-        {/* Location Highlight instead of irrelevant global offices */}
+        {/* LOCATION */}
         <section>
           <motion.div
             initial="hidden"
@@ -290,26 +222,23 @@ const page = () => {
             variants={fadeIn}
             className="max-w-5xl"
           >
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-              Located in the Heart of Awka 2.0
+            <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6">
+              Located in Awka 2.0
             </h2>
 
-            <p className="text-white/60 max-w-2xl mb-10">
-              A forward-thinking initiative by the Anambra State Government,
-              Awka 2.0 is a carefully mapped-out expansion of the capital,
-              designed to ease congestion, open up new economic hubs, and
-              introduce a more structured, modern way of living.
+            <p className="text-white/60 text-sm sm:text-base mb-8 sm:mb-10 max-w-2xl">
+              A structured expansion zone designed for modern living.
             </p>
 
             <div className="aspect-[16/9] rounded-xl overflow-hidden border border-white/10">
               <img
                 src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200"
-                alt="Estate location"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700"
+                className="w-full h-full object-cover"
               />
             </div>
           </motion.div>
         </section>
+
       </div>
     </div>
   );

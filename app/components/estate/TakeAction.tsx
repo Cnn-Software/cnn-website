@@ -39,17 +39,42 @@ const TakeAction = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <CustomPillButton
-              href="/contact"
-              text="Book a Site Inspection"
-              className="h-14 px-8 text-sm font-medium tracking-wide uppercase rounded-md bg-[#ff790a] text-black hover:opacity-90 transition"
-            />
+           <CustomPillButton
+    href="/contact"
+    text="Book Inspection"
+    className="
+      h-11 sm:h-12 
+      px-6 sm:px-7 
+      text-xs sm:text-sm 
+      font-medium 
+      tracking-wide 
+      uppercase 
+      rounded-md 
+      bg-[#ff790a] 
+      text-black 
+      hover:opacity-90 
+      transition
+    "
+  />
 
-            <CustomPillButton
-              href="/contact"
-              text="Speak to a Realtor"
-              className="h-14 px-8 text-sm font-medium tracking-wide uppercase rounded-md border border-white/30 text-white hover:bg-white hover:text-black transition"
-            />
+  <CustomPillButton
+    href="/contact"
+    text="Speak to Realtor"
+    className="
+      h-11 sm:h-12 
+      px-6 sm:px-7 
+      text-xs sm:text-sm 
+      font-medium 
+      tracking-wide 
+      uppercase 
+      rounded-md 
+      border border-white/30 
+      text-white 
+      hover:bg-white 
+      hover:text-black 
+      transition
+    "
+  />
           </div>
         </motion.div>
       </div>

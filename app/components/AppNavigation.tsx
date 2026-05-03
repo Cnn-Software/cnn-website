@@ -9,7 +9,7 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, XIcon } from "lucide-react";
 import { routes } from "../constants";
 
 function AppNavigation() {
@@ -76,9 +76,9 @@ function AppNavigation() {
           <div className="flex h-20 items-center justify-between">
             <Link
               href="/"
-              className="relative z-50 group  overflow-hidden rounded-full scale-[0.8]"
+              className="relative z-50 group  overflow-hidden  scale-[0.8]"
             >
-              <img src="/cnn-logo.png" className="h-[60px] " alt="" />
+              <img src="/developers-logo.png" className="h-[60px] " alt="" />
             </Link>
 
             {/* Desktop Navigation - Centered, minimal */}
@@ -142,9 +142,7 @@ function AppNavigation() {
                 {isOpen ? (
                   <X className="w-6 h-6" />
                 ) : (
-                  <Menu
-                    className={`w-6 h-6  text-black`}
-                  />
+                  <Menu className={`w-6 h-6  text-black`} />
                 )}
               </motion.div>
             </button>
@@ -155,51 +153,73 @@ function AppNavigation() {
       {/* Mobile Menu - Full screen, editorial */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 lg:hidden bg-stone-50"
-          >
-            <div className="container mx-auto px-6 pt-24 pb-8 h-full flex flex-col">
-              <nav className="flex-1 flex flex-col justify-center gap-2">
-                {routes.map((link, idx) => (
-                  <motion.button
-                    key={link.path}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                    onClick={() => handleNavigation(link.path)}
-                    className="text-left py-4 border-b border-stone-200 group"
-                  >
-                    <span className="text-3xl font-light text-stone-950 group-hover:text-[#ff790a] group-hover:pl-4 transition-all duration-300">
-                      {link.name}
-                    </span>
-                  </motion.button>
-                ))}
-              </nav>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+            />
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="pt-8"
-              >
-                <button
-                  onClick={() => handleNavigation("/portal")}
-                  className="w-full py-4  text-white rounded-full text-lg font-medium bg-[#ff790a] transition-colors"
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: "0%" }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+              className="fixed top-0 right-0 h-full w-full max-w-md z-50 bg-white border-l border-border"
+            >
+              <div className="h-full flex flex-col px-6 pt-10 pb-8">
+                <XIcon onClick={() => setIsOpen(false)} className="cursor-pointer" size={30} />
+
+                {/* NAV */}
+                <nav className="flex-1 flex flex-col justify-center gap-4">
+                  {routes.map((link, idx) => (
+                    <motion.button
+                      key={link.path}
+                      initial={{ opacity: 0, x: 40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: idx * 0.08,
+                        duration: 0.4,
+                        ease: [0.76, 0, 0.24, 1],
+                      }}
+                      onClick={() => handleNavigation(link.path)}
+                      className="text-left group"
+                    >
+                      <span className="text-3xl font-light text-foreground group-hover:text-[#ff790a] transition-colors">
+                        {link.name}
+                      </span>
+
+                      {/* subtle underline */}
+                      <div className="h-px w-0 bg-[#ff790a] mt-2 group-hover:w-full transition-all duration-300" />
+                    </motion.button>
+                  ))}
+                </nav>
+
+                {/* CTA */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="pt-8 border-t border-border"
                 >
-                  Client Portal
-                </button>
+                  <button
+                    onClick={() => handleNavigation("/portal")}
+                    className="w-full py-4 text-white text-lg rounded-full cursor-pointer font-medium bg-[#ff790a] hover:bg-[#e86d00] transition-colors"
+                  >
+                    Client Portal
+                  </button>
 
-                <div className="mt-8 flex justify-between text-sm text-stone-500">
-                  <span>Awka, Anambra State</span>
-                  <span>+234 707 111 5939</span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
+                  <div className="mt-6 flex justify-between text-sm text-muted-foreground">
+                    <span>Awka, Anambra</span>
+                    <span>+234 707 111 5939</span>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

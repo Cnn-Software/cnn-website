@@ -44,7 +44,7 @@ const DevelopmentProgress = () => {
                   <img
                     src={item.img}
                     alt={item.title}
-                    className="w-full h-full object-cover grayscale transition-transform duration-1000 group-hover:scale-105 group-hover:grayscale-0"
+                    className="w-full h-full object-cover  transition-transform duration-1000 group-hover:scale-105 "
                   />
                   <div
                     className={`absolute top-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-1.5 font-mono text-xs uppercase rounded-full tracking-widest border ${item.status === "Completed" ? "border-[#ff790a] " : "border-black"} ${item.status === "Planned" && "text-white border-white"}   `}
@@ -83,7 +83,7 @@ const DevelopmentProgress = () => {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover grayscale"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-1.5 font-mono text-xs uppercase tracking-widest border border-border">
                   {item.status}

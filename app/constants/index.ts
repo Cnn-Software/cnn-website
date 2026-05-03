@@ -54,10 +54,10 @@ export const staggerContainer = {
 };
 
 type EstateFeature = {
-  icon: LucideIcon
-  title: string
-  desc: string
-}
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+};
 
 export const ESTATE_FEATURES: EstateFeature[] = [
   {
@@ -102,50 +102,49 @@ export const ESTATE_FEATURES: EstateFeature[] = [
   },
 ];
 
+export const DEVELOPMENT_PROGRESS = [
+  {
+    stage: "Phase 01",
+    title: "Land Clearing & Survey",
+    status: "Completed",
+    img: "/land-clearing.png",
+  },
+  {
+    stage: "Phase 02",
+    title: "Perimeter Fencing",
+    status: "Ongoing",
+    img: "/perimeter-fencing.png",
+  },
+  {
+    stage: "Phase 03",
+    title: "Road & Drainage Network",
+    status: "Completed",
+    img: "/drainage-system.png",
+  },
+  {
+    stage: "Phase 04",
+    title: "Utility Connections",
+    status: "Planned",
+    img: "/utility-connections.png",
+  },
+];
 
-export const DEVELOPMENT_PROGRESS =[
-            {
-              stage: "Phase 01",
-              title: "Land Clearing & Survey",
-              status: "Completed",
-              img: "/land-clearing.png",
-            },
-            {
-              stage: "Phase 02",
-              title: "Perimeter Fencing",
-              status: "Ongoing",
-              img: "/perimeter-fencing.png",
-            },
-            {
-              stage: "Phase 03",
-              title: "Road & Drainage Network",
-              status: "Completed",
-              img: "/drainage-system.png",
-            },
-            {
-              stage: "Phase 04",
-              title: "Utility Connections",
-              status: "Planned",
-              img: "/utility-connections.png",
-            },
-          ]
+export const routes = [
+  {
+    name: "Home",
+    path: "/",
+  },
+  {
+    name: "Estate",
+    path: "/estate",
+  },
+  {
+    name: "About",
+    path: "/about",
+  },
 
-
-          export const routes = [
-            {
-              name: "The Estate",
-              path: "/#estate",
-            },
-            {
-              name: "About",
-              path: "/about",
-            },
-            {
-              name: "Location",
-              path: "/#location",
-            },
-            {
-              name: "Contact",
-              path: "/contact",
-            },
-          ];
+  {
+    name: "Contact",
+    path: "/contact",
+  },
+];
