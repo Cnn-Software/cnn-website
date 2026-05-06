@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { motion } from 'framer-motion'
 import {
   Trees,
@@ -24,22 +24,22 @@ const standards = [
   {
     icon: Droplet,
     name: 'Water Supply',
-    desc: 'Treated water from on-site boreholes',
+    desc: 'Steady water for everyday living. Reliable and accessible.',
   },
   {
     icon: Trees,
     name: 'Green Spaces',
-    desc: 'Landscaped parks and walking paths',
+    desc: 'Walk, relax, and enjoy greenery right outside your door',
   },
   {
     icon: Car,
-    name: 'Paved Roads',
-    desc: 'Interlocking paved roads with drainage',
+    name: 'Tarred Access Roads',
+    desc: 'Smooth road network with standard drainage systems',
   },
   {
     icon: Wifi,
-    name: 'Fibre Ready',
-    desc: 'Pre-installed fibre conduits to every plot',
+    name: 'Estate Wide WiFi',
+    desc: 'Work, stream and stay connected without delays',
   },
 ]
 export function EstateShowcase() {

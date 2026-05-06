@@ -135,16 +135,16 @@ export const routes = [
     path: "/",
   },
   {
-    name: "Estate",
+    name: "Our Estate",
     path: "/estate",
   },
   {
-    name: "About",
+    name: "About Us",
     path: "/about",
   },
 
   {
-    name: "Contact",
+    name: "Get in Touch",
     path: "/contact",
   },
 ];
