@@ -97,7 +97,7 @@ export function CnnAdvantage() {
                     label: "Acres serviced",
                   },
                   {
-                    num: "120+",
+                    num: "300+",
                     label: "Plots available",
                   },
                   {

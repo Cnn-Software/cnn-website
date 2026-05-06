@@ -44,7 +44,7 @@ export function Hero() {
           <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-black/5 rounded-md px-3 py-1.5 text-xs shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ff790a]" />
             <span className="text-ink-mid font-medium">
-              Premium estate developers · Awka, Anambra
+              Unveiling a new chapter of Urban lifestyle in Awka
             </span>
           </div>
         </motion.div>
@@ -65,7 +65,8 @@ export function Hero() {
           }}
           className="text-center text-[44px] sm:text-6xl md:text-7xl lg:text-[88px] font-display font-semibold text-ink leading-[1] tracking-[-0.02em] text-balance max-w-5xl mx-auto"
         >
-          Where <span className="">dreams</span> become homes.
+           Build <span className="">your dream</span> Home.
+            
         </motion.h1>
 
         <motion.p
