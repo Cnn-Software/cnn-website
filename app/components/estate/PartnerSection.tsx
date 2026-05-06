@@ -41,7 +41,7 @@ const PartnersSection = () => {
               <img
                 src={partner.src}
                 alt={partner.name}
-                className="max-h-10 md:max-h-12 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+                className="max-h-10 md:max-h-20 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
               />
             </motion.div>
           ))}

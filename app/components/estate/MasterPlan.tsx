@@ -20,7 +20,7 @@ const MasterPlan = () => {
               <img
                 src="/banner-3.png"
                 alt="Estate Layout Plan"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                className="w-full h-full object-cover transition-all duration-700"
               />
             </div>
 

@@ -7,7 +7,7 @@ const EstateFeatures = () => {
   return (
     <section
       id="features"
-      className="py-20 md:py-24 lg:py-32 bg-muted/5 border-b border-border"
+      className="py-20 md:py-24 lg:py-32 bg-muted/5 border-b border-black"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -42,15 +42,15 @@ const EstateFeatures = () => {
                 className="flex flex-col group"
               >
                 {/* ICON */}
-                <div className="mb-4 md:mb-6 p-3 md:p-4 border border-border bg-background w-fit transition-colors duration-300 group-hover:border-[#ff790a]/40">
+                <div className="mb-4 md:mb-6 p-3  border border-border rounded-full bg-background w-fit transition-colors duration-300 border-[#ff790a]/40">
                   <Icon
-                    className="w-5 h-5 md:w-6 md:h-6 text-foreground"
+                    className="w-4 h-4 md:w-6 md:h-5 text-foreground"
                     strokeWidth={1.5}
                   />
                 </div>
 
                 {/* TITLE */}
-                <h3 className="text-lg md:text-xl font-semibold tracking-tight mb-2 md:mb-3">
+                <h3 className="text-lg md:text-xl font-medium tracking-tight mb-2 md:mb-3">
                   {feature.title}
                 </h3>
 

@@ -51,7 +51,7 @@ const TakeAction = () => {
       uppercase 
       rounded-md 
       bg-[#ff790a] 
-      text-black 
+      text-white 
       hover:opacity-90 
       transition
     "

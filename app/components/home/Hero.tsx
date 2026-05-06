@@ -158,10 +158,10 @@ export function Hero() {
           }}
           className="relative mt-14 md:mt-20"
         >
-          <div className="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/9] md:aspect-[16/8] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.25)]">
+          <div className="relative rounded-2xl overflow-hidden aspect-4/3 sm:aspect-video md:aspect-[16/8] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.25)]">
             <img
-              src="https://images.unsplash.com/photo-1542856391-010fb87dcfed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-              alt="CNN Heights estate aerial view in Awka"
+              src="/cnn-test.png"
+              alt="CNN Urban Villa estate aerial view in Awka"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />

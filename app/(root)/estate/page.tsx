@@ -18,15 +18,15 @@ export default function Page() {
     <div className=" min-w-[320px]">
       <HeroSection />
       <EstateOverview />
+      <MasterPlan />
       <Credibility />
       <EstateFeatures />
-      <CnnOverview />
-      <MasterPlan />
+      {/* <CnnOverview /> */}
       <DevelopmentProgress />
       {/* <SiteInspectionCta /> */}
       <LocationIntelligence />
       <UrbanShowcase />
-      <AboutTheDevelopers />
+      {/* <AboutTheDevelopers /> */}
       <PartnersSection />
       <TakeAction />
     </div>

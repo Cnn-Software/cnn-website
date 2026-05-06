@@ -115,7 +115,7 @@ function AppNavigation() {
                 );
               })}
             </nav>
-
+ 
             {/* Desktop CTA - Refined */}
             <div className="hidden lg:flex items-center gap-6">
               <button
@@ -150,78 +150,109 @@ function AppNavigation() {
         </div>
       </motion.header>
 
-      {/* Mobile Menu - Full screen, editorial */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+<AnimatePresence>
+  {isOpen && (
+    <>
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        onClick={() => setIsOpen(false)}
+        className="fixed inset-0 z-40 bg-black/40"
+      />
+
+      {/* Sidebar */}
+      <motion.div
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+        className="fixed top-0 right-0 h-full w-full max-w-sm z-50 bg-white shadow-2xl overflow-hidden"
+      >
+        {/* Background Elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Top-right accent arc */}
+          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#ff790a]/[0.03]" />
+          
+          {/* Bottom-left soft blob */}
+          <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-gray-100/80" />
+          
+          {/* Subtle grid pattern */}
+          <div 
+            className="absolute inset-0 opacity-[0.015]"
+            style={{
+              backgroundImage: `linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)`,
+              backgroundSize: '40px 40px'
+            }}
+          />
+          
+          {/* Vertical accent line */}
+          <div className="absolute top-0 left-0 w-px h-full bg-gradient-to-b from-transparent via-gray-200 to-transparent" />
+        </div>
+
+        <div className="relative h-full flex flex-col px-8 pt-6 pb-10">
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium text-muted-foreground tracking-wide uppercase">
+              Menu
+            </span>
+            <button
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: "0%" }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed top-0 right-0 h-full w-full max-w-md z-50 bg-white border-l border-border"
+              className="p-2 -mr-2 rounded-full hover:bg-gray-100 transition-colors"
             >
-              <div className="h-full flex flex-col px-6 pt-10 pb-8">
-                <XIcon onClick={() => setIsOpen(false)} className="cursor-pointer" size={30} />
+              <XIcon size={22} className="text-gray-600" />
+            </button>
+          </div>
 
-                {/* NAV */}
-                <nav className="flex-1 flex flex-col justify-center gap-4">
-                  {routes.map((link, idx) => (
-                    <motion.button
-                      key={link.path}
-                      initial={{ opacity: 0, x: 40 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: idx * 0.08,
-                        duration: 0.4,
-                        ease: [0.76, 0, 0.24, 1],
-                      }}
-                      onClick={() => handleNavigation(link.path)}
-                      className="text-left group"
-                    >
-                      <span className="text-3xl font-light text-foreground group-hover:text-[#ff790a] transition-colors">
-                        {link.name}
-                      </span>
+          {/* Navigation */}
+          <nav className="flex-1 flex flex-col justify-center gap-1">
+            {routes.map((link, idx) => (
+              <motion.button
+                key={link.path}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  delay: 0.1 + idx * 0.05,
+                  duration: 0.3,
+                  ease: "easeOut",
+                }}
+                onClick={() => handleNavigation(link.path)}
+                className="group text-left py-3 px-2 rounded-lg hover:bg-gray-50/80 transition-colors"
+              >
+                <span className="text-2xl font-light text-gray-900 group-hover:text-[#ff790a] transition-colors duration-200">
+                  {link.name}
+                </span>
+              </motion.button>
+            ))}
+          </nav>
 
-                      {/* subtle underline */}
-                      <div className="h-px w-0 bg-[#ff790a] mt-2 group-hover:w-full transition-all duration-300" />
-                    </motion.button>
-                  ))}
-                </nav>
+          {/* Footer */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35 }}
+            className="space-y-6"
+          >
+            <button
+              onClick={() => handleNavigation("/portal")}
+              className="w-full py-3.5 text-white text-base font-medium rounded-full bg-[#ff790a] hover:bg-[#e86d00] active:scale-[0.98] transition-all"
+            >
+              Client Portal
+            </button>
 
-                {/* CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="pt-8 border-t border-border"
-                >
-                  <button
-                    onClick={() => handleNavigation("/portal")}
-                    className="w-full py-4 text-white text-lg rounded-full cursor-pointer font-medium bg-[#ff790a] hover:bg-[#e86d00] transition-colors"
-                  >
-                    Client Portal
-                  </button>
-
-                  <div className="mt-6 flex justify-between text-sm text-muted-foreground">
-                    <span>Awka, Anambra</span>
-                    <span>+234 707 111 5939</span>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+            <div className="flex items-center justify-between text-sm text-gray-400">
+              <span>Awka, Anambra</span>
+              <span className="w-1 h-1 rounded-full bg-gray-300" />
+              <span>+234 707 111 5939</span>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+    </>
+  )}
+</AnimatePresence>
     </>
   );
 }

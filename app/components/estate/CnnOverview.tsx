@@ -115,19 +115,17 @@ const CnnOverview = () => {
         </motion.div>
       </div>
 
-      {/* image stage */}
       <div className="relative w-full h-[520px] sm:h-[600px] md:h-[700px] lg:h-[800px]">
         {images.map((img, i) => (
           <ImageBlock key={img.src} {...img} className={img.className} />
         ))}
 
-        {/* accents (kept but stabilized) */}
         <div className="absolute top-[18%] right-[38%] w-12 sm:w-16 h-[1px] bg-[#ff790a]/25" />
         <div className="absolute bottom-[28%] left-[50%] w-px h-12 sm:h-16 bg-[#ff790a]/25" />
         <div className="absolute top-[58%] left-[20%] w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#ff790a]/40" />
       </div>
 
-      {/* footer strip */}
+
       <div className="container mx-auto px-4 relative z-10 mt-12 md:mt-16">
         <motion.div
           initial="hidden"

@@ -60,21 +60,21 @@ type EstateFeature = {
 };
 
 export const ESTATE_FEATURES: EstateFeature[] = [
-  {
-    icon: Shield,
-    title: "Government Reserved Area",
-    desc: "Located in a highly secure, government-approved residential zone.",
-  },
+  // {
+  //   icon: Shield,
+  //   title: "Government Reserved Area",
+  //   desc: "Located in a highly secure, government-approved residential zone.",
+  // },
   {
     icon: Camera,
     title: "CCTV Surveillance",
     desc: "24/7 high-definition monitoring across all estate access points and streets.",
   },
-  {
-    icon: Wifi,
-    title: "Estate-wide WiFi",
-    desc: "High-speed fiber optic internet connectivity integrated into the estate grid.",
-  },
+  // {
+  //   icon: Wifi,
+  //   title: "Estate-wide WiFi",
+  //   desc: "High-speed fiber optic internet connectivity integrated into the estate grid.",
+  // },
   {
     icon: Lock,
     title: "Perimeter Fencing",
@@ -90,16 +90,16 @@ export const ESTATE_FEATURES: EstateFeature[] = [
     title: "Underground Electricity",
     desc: "Modern power distribution with no unsightly overhead cables.",
   },
-  {
-    icon: Droplets,
-    title: "Central Water System",
-    desc: "Treated, pressurized water supply to every plot within the estate.",
-  },
-  {
-    icon: Trees,
-    title: "Recreational Spaces",
-    desc: "Dedicated green zones, parks, and communal areas for residents.",
-  },
+  // {
+  //   icon: Droplets,
+  //   title: "Central Water System",
+  //   desc: "Treated, pressurized water supply to every plot within the estate.",
+  // },
+  // {
+  //   icon: Trees,
+  //   title: "Recreational Spaces",
+  //   desc: "Dedicated green zones, parks, and communal areas for residents.",
+  // },
 ];
 
 export const DEVELOPMENT_PROGRESS = [

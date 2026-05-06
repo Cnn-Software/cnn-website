@@ -203,23 +203,22 @@ export function CnnAdvantage() {
           <p className="text-xs uppercase tracking-widest text-ink-soft font-medium text-center mb-8">
             Backed by industry leaders
           </p>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
-            <div className="flex items-center gap-2 text-ink-mid">
-              <Landmark size={18} />{" "}
-              <span className="text-sm font-medium">Anambra State Govt</span>
-            </div>
-            <span className="font-display text-lg font-semibold text-ink-mid">
-              FirstBank
-            </span>
-            <span className="font-display text-lg font-semibold text-ink-mid italic">
-              PwC
-            </span>
-            <span className="font-display text-lg tracking-widest text-ink-mid uppercase">
-              REDAN
-            </span>
-            <span className="font-display text-lg font-semibold text-ink-mid">
-              Stanbic IBTC
-            </span>
+          <div className="flex flex-wrap justify-between items-center gap-8 md:gap-16 max-w-2xl mx-auto px-10 ">
+            <img
+              src="/partner-img1.png"
+              alt=""
+              className="max-h-10 md:max-h-15 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+            />
+            <img
+              src="/partner-img2.png"
+              alt=""
+              className="max-h-10 md:max-h-15 w-auto rounded-full object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+            />
+            <img
+              src="/partner-img3.png"
+              alt=""
+              className="max-h-10 md:max-h-15 w-auto rounded-sm object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+            />
           </div>
         </motion.div>
       </div>
