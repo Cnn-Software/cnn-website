@@ -7,8 +7,7 @@ import { Hero } from "../components/home/Hero";
 import { Testimonials } from "../components/home/Testimonials";
 import { TheProcess } from "../components/home/TheProcess";
 
-// TODO: add a section with an igbo quote related to land aquisitioon or just a comfortable warm quote for potential buyers
-//       then add an image to it, an image of a family, the goal should be communicating warmth.
+
 const page = () => {
   return (
     <div className=" min-w-[320px]">

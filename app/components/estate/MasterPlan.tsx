@@ -42,8 +42,8 @@ const MasterPlan = () => {
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter mb-6 sm:mb-8 leading-tight">
-              Designed for Order.
-              <br />
+              {/* Designed for Order.
+              <br /> */}
               Built for Generations.
             </h2>
 
@@ -54,31 +54,13 @@ const MasterPlan = () => {
             </p>
 
             {/* STATS */}
-            <div className="space-y-5 sm:space-y-6 border-t border-dashed border-[#ff790a] pt-6 sm:pt-8">
+            {/* <div className="space-y-5 sm:space-y-6 border-t border-dashed border-[#ff790a] pt-6 sm:pt-8">
               <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
                 <span className="text-muted-foreground text-sm sm:text-base">
                   Plot Sizes
                 </span>
                 <span className="font-mono font-medium text-sm sm:text-base">
                   500sqm, 750sqm & 1000sqm
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                <span className="text-muted-foreground text-sm sm:text-base">
-                  Road Coverage
-                </span>
-                <span className="font-mono font-medium text-sm sm:text-base">
-                  25% of Total Area
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                <span className="text-muted-foreground text-sm sm:text-base">
-                  Green Spaces
-                </span>
-                <span className="font-mono font-medium text-sm sm:text-base">
-                  15% Dedicated
                 </span>
               </div>
 
@@ -98,7 +80,7 @@ const MasterPlan = () => {
                   </span>
                 </div>
               </div>
-            </div>
+            </div> */}
           </motion.div>
 
         </div>

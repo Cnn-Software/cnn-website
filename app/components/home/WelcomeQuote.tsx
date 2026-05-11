@@ -57,13 +57,13 @@ const WelcomeQuote = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.32, 0.72, 0, 1] }}
           className="relative"
         >
-       <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video">
-  <img
-     src="/quote-section-img.png"
-    alt="Couple admiring their new home"
-    className="w-full h-full object-cover"
-  />
-</div>
+          <div className="relative h-[700px] rounded-2xl overflow-hidden bg-cover bg-center shadow-2xl ">
+            <img
+              src="/quote-section-img.png"
+              alt="Couple admiring their new home"
+              className=" object-cover"
+            />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, x: -20 }}

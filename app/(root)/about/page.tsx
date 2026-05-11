@@ -15,7 +15,7 @@ export default function page() {
       <CoreValues />
       <TeamSection />
       <AboutGallery/>
-      <Credibility />
+      {/* <Credibility /> */}
       <CtaSection />
     </div>
   );

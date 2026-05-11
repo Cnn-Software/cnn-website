@@ -93,20 +93,20 @@ export function CnnAdvantage() {
               <div className="grid grid-cols-2 gap-6 mt-8">
                 {[
                   {
-                    num: "6",
+                    num: "60+",
                     label: "Acres serviced",
                   },
                   {
                     num: "300+",
-                    label: "Plots available",
+                    label: "Plots",
                   },
                   {
-                    num: "100%",
-                    label: "Titled land",
+                    num: "Instant",
+                    label: "Documentation",
                   },
                   {
-                    num: "24mo",
-                    label: "Build timeline",
+                    num: "Instant",
+                    label: "Allocation",
                   },
                 ].map((s) => (
                   <div key={s.label}>

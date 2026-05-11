@@ -19,7 +19,7 @@ const standards = [
   {
     icon: Zap,
     name: 'Power Infrastructure',
-    desc: 'Underground cabling and dedicated transformers',
+    desc: 'Dedicated transformer and power infrastructure for stable electricity supply',
   },
   {
     icon: Droplet,
@@ -44,7 +44,7 @@ const standards = [
 ]
 export function EstateShowcase() {
   return (
-    <section  className="py-20 md:py-32 px-4 md:px-6 bg-canvas">
+    <section  className="py-20 md:pb-32 pt-10 px-4 md:px-6 bg-canvas">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-start mb-16 md:mb-20">
           <div>
@@ -82,7 +82,7 @@ export function EstateShowcase() {
               }}
               className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-ink tracking-tight leading-[1.05]"
             >
-              Estates designed to last.
+              Estates designed with you in mind.
             </motion.h2>
           </div>
           <motion.div
