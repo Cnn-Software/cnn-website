@@ -90,7 +90,6 @@ const HeroSectionV2 = () => {
       ref={containerRef}
       className="relative h-dvh min-h-140 md:min-h-150 pt-28 md:pt-40 w-full overflow-hidden bg-stone-950"
     >
-      {/* VIDEO */}
       <motion.div
         className="absolute inset-0 z-0"
         style={{ y: prefersReducedMotion ? 0 : videoY }}
@@ -109,11 +108,9 @@ const HeroSectionV2 = () => {
           <source src="/videos/hero-playback.mp4" type="video/mp4" />
         </video>
 
-        {/* overlays */}
         <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/50 to-black/80 z-10" />
         <div className="absolute inset-0 bg-linear-to-r from-black/60 via-transparent to-transparent z-10" />
 
-        {/* grain */}
         <div
           className="absolute inset-0 z-10 opacity-[0.03] pointer-events-none"
           style={{
@@ -122,7 +119,6 @@ const HeroSectionV2 = () => {
         />
       </motion.div>
 
-      {/* CONTENT */}
       <motion.div
         className="relative z-20 h-full flex flex-col justify-center"
         style={{ opacity: contentOpacity, y: contentY }}
@@ -130,8 +126,6 @@ const HeroSectionV2 = () => {
         <div className="container mx-auto px-5 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-6 md:gap-8 items-end pb-16 md:pb-20">
             <div className="lg:col-span-8 space-y-6 md:space-y-8">
-              
-              {/* LOCATION TAG */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -144,7 +138,6 @@ const HeroSectionV2 = () => {
                 </span>
               </motion.div>
 
-              {/* TITLE */}
               <div className="space-y-2">
                 <div className="overflow-hidden">
                   <motion.h1
@@ -165,7 +158,6 @@ const HeroSectionV2 = () => {
                   </motion.h1>
                 </div>
 
-                {/* SUBTEXT */}
                 <div className="overflow-hidden pt-3 md:pt-4">
                   <motion.div
                     initial={{ y: "100%" }}
@@ -181,7 +173,7 @@ const HeroSectionV2 = () => {
                       Where Your Dream
                     </span>
 
-                    <div className="relative h-[1.6em] md:h-[1.8em]">
+                    <div className="relative h-[1.6em] md:h-11.25 ">
                       <AnimatePresence mode="wait">
                         <motion.span
                           key={currentPhrase}
@@ -199,7 +191,6 @@ const HeroSectionV2 = () => {
                 </div>
               </div>
 
-              {/* DESCRIPTION */}
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -211,7 +202,6 @@ const HeroSectionV2 = () => {
                 architecture.
               </motion.p>
 
-              {/* CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -240,7 +230,6 @@ const HeroSectionV2 = () => {
               </motion.div>
             </div>
 
-            {/* RIGHT STATS (desktop only) */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -267,7 +256,6 @@ const HeroSectionV2 = () => {
         </div>
       </motion.div>
 
-      {/* SCROLL INDICATOR */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -285,7 +273,6 @@ const HeroSectionV2 = () => {
         </motion.div>
       </motion.div>
 
-      {/* LOADING */}
       {!isVideoLoaded && (
         <div className="absolute inset-0 z-30 bg-stone-950 flex items-center justify-center">
           <motion.div
