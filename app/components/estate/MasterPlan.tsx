@@ -54,33 +54,7 @@ const MasterPlan = () => {
             </p>
 
             {/* STATS */}
-            {/* <div className="space-y-5 sm:space-y-6 border-t border-dashed border-[#ff790a] pt-6 sm:pt-8">
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                <span className="text-muted-foreground text-sm sm:text-base">
-                  Plot Sizes
-                </span>
-                <span className="font-mono font-medium text-sm sm:text-base">
-                  500sqm, 750sqm & 1000sqm
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <span className="text-muted-foreground text-sm sm:text-base">
-                  Title
-                </span>
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono font-medium text-sm sm:text-base">
-                    Registered Survey
-                  </span>
-                  <span className="font-mono font-medium text-sm sm:text-base">
-                    Deed of Subdivision
-                  </span>
-                  <span className="font-mono font-medium text-sm sm:text-base">
-                    C of O (In view)
-                  </span>
-                </div>
-              </div>
-            </div> */}
+        
           </motion.div>
 
         </div>
